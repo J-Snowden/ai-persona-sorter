@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Persona Matrix | HAIM_OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#00ff40",
+          "background-dark": "#0f2314",
+        },
+        fontFamily: { "display": ["Inter"] },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      },
+    },
+  }
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0f2314;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,255,64,0.03) 39px, rgba(0,255,64,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,255,64,0.03) 39px, rgba(0,255,64,0.03) 40px);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: #e2e8f0;
+  }
+
+  /* ── cells ── */
+  .cell {
+    background: rgba(0,255,64,0.04);
+    border: 1.5px solid rgba(0,255,64,0.15);
+    border-radius: 12px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .cell:hover {
+    background: rgba(0,255,64,0.1);
+    border-color: rgba(0,255,64,0.5);
+  }
+
+  .cell.active {
+    background: rgba(0,255,64,0.14);
+    border-color: #00ff40;
+    box-shadow: 0 0 24px rgba(0,255,64,0.25), inset 0 0 16px rgba(0,255,64,0.06);
+  }
+
+  .cell-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0,255,64,0.08);
+    border: 1.5px solid rgba(0,255,64,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cell.active .cell-icon {
+    background: rgba(0,255,64,0.2);
+    border-color: #00ff40;
+  }
+
+  .cell-icon .material-symbols-outlined {
+    font-size: 24px;
+    color: rgba(0,255,64,0.6);
+  }
+
+  .cell.active .cell-icon .material-symbols-outlined {
+    color: #00ff40;
+  }
+
+  .cell-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    line-height: 1.3;
+  }
+
+  .cell.active .cell-name {
+    color: #ffffff;
+  }
+
+  /* you-are badge */
+  .you-are {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: monospace;
+    color: #0f2314;
+    background: #00ff40;
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+
+  /* off-grid cards */
+  .offgrid-card {
+    background: rgba(0,255,64,0.04);
+    border: 1.5px solid rgba(0,255,64,0.15);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s, background 0.2s;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .offgrid-card:hover {
+    background: rgba(0,255,64,0.1);
+    border-color: rgba(0,255,64,0.5);
+  }
+
+  .offgrid-card.active {
+    background: rgba(0,255,64,0.14);
+    border-color: #00ff40;
+    box-shadow: 0 0 24px rgba(0,255,64,0.25);
+  }
+
+  .offgrid-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0,255,64,0.08);
+    border: 1.5px solid rgba(0,255,64,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .offgrid-card.active .offgrid-icon {
+    background: rgba(0,255,64,0.2);
+    border-color: #00ff40;
+  }
+
+  .offgrid-icon .material-symbols-outlined {
+    font-size: 24px;
+    color: rgba(0,255,64,0.6);
+  }
+
+  .offgrid-card.active .offgrid-icon .material-symbols-outlined {
+    color: #00ff40;
+  }
+
+  .offgrid-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #94a3b8;
+    line-height: 1.25;
+  }
+
+  .offgrid-card.active .offgrid-name {
+    color: #ffffff;
+  }
+
+  .offgrid-tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(0,255,64,0.4);
+    margin-top: 2px;
+  }
+
+  .offgrid-card.active .offgrid-tag {
+    color: rgba(0,255,64,0.8);
+  }
+
+  /* axis labels */
+  .axis-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(0,255,64,0.5);
+    font-family: monospace;
+  }
+
+  .col-header {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0,255,64,0.5);
+    font-family: monospace;
+    padding: 10px 0 4px;
+    border-top: 1px solid rgba(0,255,64,0.15);
+  }
+
+  .row-header span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0,255,64,0.5);
+    font-family: monospace;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(0,255,64,0.6);
+    font-family: monospace;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    width: 1px;
+    background: rgba(0,255,64,0.15);
+    margin: 0 24px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="w-full px-6 lg:px-20 py-5 flex items-center justify-between border-b border-primary/10 backdrop-blur-md">
+  <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+    <span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+    <span class="font-mono text-xl font-bold tracking-tighter text-primary">HAIM_OS v1.0</span>
+  </a>
+  <a href="results.html" class="flex items-center gap-2 px-5 py-2 border border-primary/40 text-primary hover:bg-primary/10 rounded-lg text-sm font-bold transition-all font-mono">
+    <span class="material-symbols-outlined text-lg">arrow_back</span>
+    Back to Results
+  </a>
+</header>
+
+<!-- Main -->
+<main class="px-6 lg:px-16 py-8 flex flex-col items-center">
+
+  <!-- Page title -->
+  <div class="text-center mb-8 space-y-2">
+    <h1 class="font-mono text-3xl font-bold text-primary tracking-tight">Full Persona Matrix</h1>
+    <p class="text-slate-400 text-sm max-w-xl mx-auto">All 12 archetypes mapped across prompt intensity and verification rigor. Your position is highlighted.</p>
+  </div>
+
+  <!-- Main layout -->
+  <div class="w-full max-w-[1100px] flex flex-col gap-0">
+
+    <!-- Section labels row -->
+    <div class="flex gap-0 items-end mb-3">
+      <div class="w-52 shrink-0"><div class="section-label">Not yet using AI</div></div>
+      <div class="divider self-stretch" style="margin: 0 24px;"></div>
+      <div class="flex-1"><div class="section-label">Active AI users — 9 personas</div></div>
+    </div>
+
+    <!-- Grid row: off-grid cards | divider | y-axis + grid body -->
+    <div class="flex gap-0 items-start" style="height: 480px;">
+
+      <!-- OFF-GRID: cards + blank spacer matching col-headers + x-axis height below the matrix grid -->
+      <div class="w-52 shrink-0 flex flex-col" style="height: 100%;">
+      <div class="grid gap-2 flex-1" style="grid-template-rows: repeat(3, 1fr);">
+
+        <div class="offgrid-card" data-persona="ethical_objector">
+          <div class="offgrid-icon"><span class="material-symbols-outlined">shield</span></div>
+          <div>
+            <div class="offgrid-name">The Ethical Objector</div>
+            <div class="offgrid-tag">Firewall Active</div>
+          </div>
+        </div>
+
+        <div class="offgrid-card" data-persona="traditionalist">
+          <div class="offgrid-icon"><span class="material-symbols-outlined">psychology</span></div>
+          <div>
+            <div class="offgrid-name">The Traditionalist</div>
+            <div class="offgrid-tag">Analog Override</div>
+          </div>
+        </div>
+
+        <div class="offgrid-card" data-persona="curious_onlooker">
+          <div class="offgrid-icon"><span class="material-symbols-outlined">hourglass_empty</span></div>
+          <div>
+            <div class="offgrid-name">The Curious Onlooker</div>
+            <div class="offgrid-tag">Standby Mode</div>
+          </div>
+        </div>
+
+      </div>
+      <!-- blank spacer matching col-headers + x-axis height -->
+      <div class="col-header" style="visibility:hidden;">placeholder</div>
+      <div class="pt-1" style="visibility:hidden;">placeholder</div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="divider"></div>
+
+      <!-- MATRIX: y-axis + grid stack -->
+      <div class="flex gap-2 flex-1 min-w-0 items-stretch" style="height: 100%;">
+
+        <!-- Y axis -->
+        <div class="flex flex-col items-center justify-center w-5 gap-2 shrink-0">
+          <span class="axis-label" style="writing-mode:vertical-rl;transform:rotate(180deg)">Critical Review</span>
+          <span class="material-symbols-outlined text-primary/40 text-base">arrow_upward</span>
+          <span class="axis-label" style="writing-mode:vertical-rl;transform:rotate(180deg)">Blind Trust</span>
+        </div>
+
+        <!-- Grid stack: grid body + col headers + x axis -->
+        <div class="flex flex-col gap-2 flex-1 min-w-0">
+
+          <!-- Grid body — fills all available height -->
+          <div class="grid gap-2 flex-1" style="grid-template-columns: 28px repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);">
+
+            <!-- Row 1: Critical Review -->
+            <div class="row-header flex items-center justify-center"><span>Critical Review</span></div>
+            <div class="cell" data-persona="frustrated_rewriter">
+              <div class="cell-icon"><span class="material-symbols-outlined">edit_note</span></div>
+              <div class="cell-name">The Frustrated Rewriter</div>
+            </div>
+            <div class="cell" data-persona="skeptical_experimenter">
+              <div class="cell-icon"><span class="material-symbols-outlined">lab_research</span></div>
+              <div class="cell-name">The Skeptical Experimenter</div>
+            </div>
+            <div class="cell" data-persona="strategic_collaborator">
+              <div class="cell-icon"><span class="material-symbols-outlined">military_tech</span></div>
+              <div class="cell-name">The Strategic Collaborator</div>
+            </div>
+
+            <!-- Row 2: Selective Trust -->
+            <div class="row-header flex items-center justify-center"><span>Selective Trust</span></div>
+            <div class="cell" data-persona="cautious_dabbler">
+              <div class="cell-icon"><span class="material-symbols-outlined">search</span></div>
+              <div class="cell-name">The Cautious Dabbler</div>
+            </div>
+            <div class="cell" data-persona="pragmatist">
+              <div class="cell-icon"><span class="material-symbols-outlined">balance</span></div>
+              <div class="cell-name">The Pragmatist</div>
+            </div>
+            <div class="cell" data-persona="diligent_artisan">
+              <div class="cell-icon"><span class="material-symbols-outlined">build</span></div>
+              <div class="cell-name">The Diligent Artisan</div>
+            </div>
+
+            <!-- Row 3: Blind Trust -->
+            <div class="row-header flex items-center justify-center"><span>Blind Trust</span></div>
+            <div class="cell" data-persona="passive_recipient">
+              <div class="cell-icon"><span class="material-symbols-outlined">smart_toy</span></div>
+              <div class="cell-name">The Passive Recipient</div>
+            </div>
+            <div class="cell" data-persona="efficiency_seeker">
+              <div class="cell-icon"><span class="material-symbols-outlined">bolt</span></div>
+              <div class="cell-name">The Efficiency Seeker</div>
+            </div>
+            <div class="cell" data-persona="overconfident_automator">
+              <div class="cell-icon"><span class="material-symbols-outlined">precision_manufacturing</span></div>
+              <div class="cell-name">The Overconfident Automator</div>
+            </div>
+
+          </div>
+          <!-- end grid body -->
+
+          <!-- Column headers -->
+          <div class="grid gap-2" style="grid-template-columns: 28px repeat(3, 1fr);">
+            <div></div>
+            <div class="col-header">Low Prompt Intensity</div>
+            <div class="col-header">Moderate Prompt Intensity</div>
+            <div class="col-header">High Prompt Intensity</div>
+          </div>
+
+          <!-- X axis -->
+          <div class="flex items-center justify-center gap-3 pt-1" style="margin-left: 36px;">
+            <span class="axis-label">Simple Prompts</span>
+            <span class="material-symbols-outlined text-primary/40 text-base">arrow_forward</span>
+            <span class="axis-label">Tailored Prompts</span>
+          </div>
+
+        </div>
+        <!-- end grid-stack -->
+
+      </div>
+      <!-- end matrix -->
+
+    </div>
+    <!-- end grid row -->
+
+  </div>
+  <!-- end main layout -->
+
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Only highlight the user's persona if they came via the "See Where You Sit" button
+    const fromResults = new URLSearchParams(window.location.search).get('from') === 'results';
+    if (fromResults) {
+      const personaId = sessionStorage.getItem('finalPersona');
+      if (personaId) {
+        const el = document.querySelector(`[data-persona="${personaId}"]`);
+        if (el) {
+          el.classList.add('active');
+          const badge = document.createElement('div');
+          badge.className = 'you-are';
+          badge.textContent = 'You are here';
+          el.appendChild(badge);
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    // Make every persona card clickable — clicking previews that persona on results page
+    document.querySelectorAll('[data-persona]').forEach(el => {
+      el.addEventListener('click', () => {
+        const clickedId = el.dataset.persona;
+        // Only preserve the user's real persona if they actually took the quiz
+        const hasQuizResult = !!sessionStorage.getItem('quizState');
+        if (hasQuizResult) {
+          const realPersona = sessionStorage.getItem('finalPersona');
+          if (realPersona) sessionStorage.setItem('realPersona', realPersona);
+        }
+        sessionStorage.setItem('finalPersona', clickedId);
+        // Clear quizState so results page doesn't try to render score stats for a previewed persona
+        sessionStorage.removeItem('quizState');
+        window.location.href = 'results.html';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Human-AI Matrix Quiz</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff40",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#050a06",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .matrix-bg {
+            background: linear-gradient(rgba(5, 10, 6, 0.97), rgba(5, 10, 6, 0.97)),
+                        repeating-linear-gradient(0deg, rgba(0, 255, 64, 0.03) 0px, rgba(0, 255, 64, 0.03) 1px, transparent 1px, transparent 2px);
+            background-size: 100% 100%, 100% 3px;
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #00ff40;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .1em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ff40; }
+        }
+        .flicker {
+            animation: flicker 1.5s infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary selection:text-background-dark">
+<div class="relative flex min-h-screen w-full flex-col matrix-bg overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between border-b border-primary/20 px-6 py-4 lg:px-20">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">grid_view</span>
+</div>
+<h2 class="text-primary font-mono text-xl font-bold tracking-tighter uppercase">Human-AI Matrix</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end">
+<span class="text-[10px] uppercase tracking-[0.2em] text-primary/60 font-mono">System Status</span>
+<span class="text-xs font-mono text-primary flex items-center gap-1">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                            STABLE_V.2.4
+                        </span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-10">
+<div class="max-w-3xl w-full space-y-12">
+<!-- Progress Section -->
+<div class="space-y-2">
+<div class="flex justify-between items-end font-mono">
+<span class="text-primary text-xs uppercase tracking-widest">Neural Synchronization</span>
+<span id="progress-text" class="text-primary text-sm font-bold">0%</span>
+</div>
+<div class="h-1.5 w-full bg-primary/10 rounded-full overflow-hidden border border-primary/20">
+<div id="progress-bar" class="h-full bg-primary shadow-[0_0_10px_#00ff40]" style="width: 0%;"></div>
+</div>
+</div>
+<!-- Question Section -->
+<div class="space-y-8">
+<div class="font-mono">
+<p class="text-primary/60 text-sm mb-2">&gt; INPUT_SEQUENCE_ID: 0x442A</p>
+<h1 id="question-title" class="text-2xl md:text-3xl font-bold text-slate-100 leading-relaxed max-w-fit"></h1>
+</div>
+<!-- Answer Options -->
+<div id="options-container" class="grid gap-4 font-mono">
+</div>
+</div>
+<!-- Decorative Image/Data Visual -->
+</div>
+</main>
+<!-- Bottom Status Footer -->
+<footer class="p-6 lg:px-20 border-t border-primary/20 bg-background-dark/80 backdrop-blur-sm">
+<div class="max-w-3xl mx-auto flex items-center justify-between font-mono">
+<div class="flex items-center gap-2">
+<span class="text-primary text-sm">Processing human variables</span>
+<span class="size-1.5 bg-primary rounded-full flicker"></span>
+<span class="size-1.5 bg-primary/60 rounded-full flicker" style="animation-delay: 0.2s"></span>
+<span class="size-1.5 bg-primary/30 rounded-full flicker" style="animation-delay: 0.4s"></span>
+</div>
+<div class="flex items-center gap-4">
+<button id="prev-btn" class="bg-transparent border border-primary/40 text-primary px-6 py-2 rounded-sm font-bold text-xs uppercase hover:bg-primary/10 transition-colors opacity-50 cursor-not-allowed">
+                            Prev Step
+                        </button>
+<span class="text-primary/40 text-[10px] uppercase">Node: DX-77</span>
+<button id="next-btn" class="bg-primary text-background-dark px-6 py-2 rounded-sm font-bold text-xs uppercase hover:bg-primary/90 transition-colors">
+                            Next Step
+                        </button>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<script src="quiz.js"></script>
+<script>
+  // Survey page - Dynamic question rendering
+  let currentState = null;
+  let selectedAnswerId = null;
+  const questionHistory = [];
+
+  /**
+   * Initialize or load quiz state
+   */
+  function initializeQuiz() {
+    currentState = loadQuizState();
+
+    if (!currentState) {
+      // Start new quiz at Q1
+      currentState = {
+        currentQuestionId: 1,
+        answers: {},
+        path: null
+      };
+      saveQuizState(currentState);
+    }
+
+    renderQuestion();
+  }
+
+  /**
+   * Render current question to the DOM
+   */
+  function renderQuestion() {
+    const question = QUESTIONS.find(q => q.id === currentState.currentQuestionId);
+    if (!question) {
+      console.error('Question not found:', currentState.currentQuestionId);
+      return;
+    }
+
+    // Update progress bar
+    const progress = calculateProgress(currentState);
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    if (progressBar) progressBar.style.width = progress + '%';
+    if (progressText) progressText.textContent = progress + '%';
+
+    // Update question text
+    const questionTitle = document.getElementById('question-title');
+    if (questionTitle) questionTitle.textContent = question.text;
+
+    // Clear and render options
+    const optionsContainer = document.getElementById('options-container');
+    if (optionsContainer) {
+      optionsContainer.innerHTML = '';
+
+      // Check if this question already has a saved answer (e.g. navigated back)
+      const savedAnswer = currentState.answers[`q${question.id}`];
+
+      question.options.forEach(option => {
+        const isChecked = savedAnswer && savedAnswer.answerId === option.id;
+        const label = document.createElement('label');
+        label.className = 'group relative cursor-pointer';
+        label.innerHTML = `
+          <input class="peer sr-only" name="answer" type="radio" value="${option.id}" ${isChecked ? 'checked' : ''} />
+          <div class="flex items-center gap-4 rounded-lg border border-primary/30 bg-primary/5 p-5 transition-all hover:bg-primary/10 peer-checked:border-primary peer-checked:bg-primary/20">
+            <span class="text-primary font-bold">[ ${option.id} ]</span>
+            <span class="text-slate-100 flex-1">${option.text}</span>
+            <span class="ml-auto material-symbols-outlined opacity-0 peer-checked:opacity-100 text-primary">check_circle</span>
+          </div>
+        `;
+
+        // Add click handler — if they pick a different answer, proceed normally
+        const radioInput = label.querySelector('input');
+        radioInput.addEventListener('change', () => {
+          selectedAnswerId = option.id;
+          // Clear the saved answer for this question so the new choice takes effect
+          delete currentState.answers[`q${question.id}`];
+          setTimeout(handleNext, 300);
+        });
+
+        optionsContainer.appendChild(label);
+      });
+    }
+
+    // If a saved answer exists, restore it and enable Next
+    const savedAnswer = currentState.answers[`q${question.id}`];
+    if (savedAnswer) {
+      selectedAnswerId = savedAnswer.answerId;
+      enableNextButton();
+    } else {
+      selectedAnswerId = null;
+      disableNextButton();
+    }
+
+    // Show/hide prev button based on history
+    const prevButton = document.getElementById('prev-btn');
+    if (prevButton) {
+      if (questionHistory.length > 0) {
+        prevButton.disabled = false;
+        prevButton.classList.remove('opacity-50', 'cursor-not-allowed');
+      } else {
+        prevButton.disabled = true;
+        prevButton.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+    }
+  }
+
+  /**
+   * Enable the Next Step button
+   */
+  function enableNextButton() {
+    const nextButton = document.getElementById('next-btn');
+    if (nextButton) {
+      nextButton.disabled = false;
+      nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+    }
+  }
+
+  /**
+   * Disable the Next Step button
+   */
+  function disableNextButton() {
+    const nextButton = document.getElementById('next-btn');
+    if (nextButton) {
+      nextButton.disabled = true;
+      nextButton.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  }
+
+  /**
+   * Handle Next button click - save answer and navigate
+   */
+  function handleNext() {
+    if (!selectedAnswerId) return;
+
+    const currentQuestion = QUESTIONS.find(q => q.id === currentState.currentQuestionId);
+    const selectedOption = currentQuestion.options.find(opt => opt.id === selectedAnswerId);
+
+    // Save answer to state
+    currentState.answers[`q${currentQuestion.id}`] = {
+      questionId: currentQuestion.id,
+      answerId: selectedOption.id,
+      score: selectedOption.score !== undefined ? selectedOption.score : null
+    };
+
+    // Determine next question
+    const nextQuestionId = selectedOption.next !== undefined ? selectedOption.next : null;
+
+    // Update path if transitioning from Q1
+    if (currentQuestion.id === 1) {
+      currentState.path = nextQuestionId === 2 ? 'non-user' : 'active';
+    }
+
+    // Check if this is the final question
+    if (nextQuestionId === null || selectedOption.personaId) {
+      // Save final state (needed by results page to display scores)
+      saveQuizState(currentState);
+      // Calculate final persona and navigate to processing
+      const personaId = calculatePersona(currentState.answers);
+      saveFinalPersona(personaId);
+      window.location.href = 'processing.html';
+      return;
+    }
+
+    // Continue to next question
+    questionHistory.push(currentQuestion.id);
+    currentState.currentQuestionId = nextQuestionId;
+    saveQuizState(currentState);
+    renderQuestion();
+  }
+
+  /**
+   * Handle Prev button click - go back to previous question
+   */
+  function handlePrev() {
+    if (questionHistory.length === 0) return;
+
+    const prevQuestionId = questionHistory.pop();
+
+    // Don't delete the current question's answer — keep it so if they
+    // go forward again without changing their answer, state stays consistent.
+    // The answer for the question we're returning to is already in state.
+
+    // Restore path if going back to Q1
+    if (prevQuestionId === 1) {
+      currentState.path = null;
+    }
+
+    currentState.currentQuestionId = prevQuestionId;
+    saveQuizState(currentState);
+    renderQuestion();
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    initializeQuiz();
+
+    // Wire up Next Step button
+    const nextButton = document.getElementById('next-btn');
+    if (nextButton) {
+      nextButton.addEventListener('click', handleNext);
+    }
+
+    // Wire up Prev Step button
+    const prevButton = document.getElementById('prev-btn');
+    if (prevButton) {
+      prevButton.addEventListener('click', handlePrev);
+    }
+  });
+</script>
+</body></html>

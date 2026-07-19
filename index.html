@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Human-AI Matrix | Choose Your Reality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff40",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#0f2314",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Fira Code", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.matrix-bg {
+    background-image: linear-gradient(rgba(15, 35, 20, 0.95), rgba(15, 35, 20, 0.95)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuDyn2qZKjKNcyhPDB8fgvjzXutVQBYxGJ31gIn_4tQb87F_ZVI3L1P1tu--c8TXxRdOWvmw7Ik5-ztemEGM3nAoSEkC-hdkiTOMCKclZhwgJqdrzWtAxZ_BUFySuxfVSfC5belhlsj7jU19JbWuGG965caAOlqXpNVFAI45ciOo7FFYDXeYe-O6GAD-tWUgqyIVBPAmGp-rj9cq2MFLZePVPQtaW95A4sE2QqSi-R8J996ICVEySgmPF49wWTltQpboK_34b09lg90);
+    background-size: cover;
+    background-attachment: fixed
+    }
+.cursor-blink {
+    display: inline-block;
+    width: 12px;
+    height: 2rem;
+    background-color: #00ff40;
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s step-start infinite;
+    }
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+    }
+.glow-red:hover {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4)
+    }
+.glow-blue:hover {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4)
+    }</style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative min-h-screen matrix-bg flex flex-col">
+<!-- Navigation -->
+<header class="w-full px-6 lg:px-20 py-6 flex items-center justify-between border-b border-primary/10 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+<span class="font-mono text-xl font-bold tracking-tighter text-primary">HAIM_OS v1.0</span>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" data-modal="docs">Documentation</a>
+<a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" data-modal="source">Source</a>
+<a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" href="persona-matrix.html">Matrix</a>
+<button class="px-6 py-2 border border-primary text-primary hover:bg-primary/10 rounded-lg text-sm font-bold transition-all">
+                    System Login
+                </button>
+</nav>
+<button id="burger-btn" class="md:hidden p-1 rounded hover:bg-primary/10 transition-colors" aria-label="Open menu">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+</header>
+<!-- Mobile nav drawer -->
+<div id="mobile-nav" class="hidden md:hidden flex-col bg-background-dark/95 border-b border-primary/20 px-6 py-4 gap-4 backdrop-blur-md">
+  <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer py-2" data-modal="docs">Documentation</a>
+  <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer py-2" data-modal="source">Source</a>
+  <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer py-2" href="persona-matrix.html">Matrix</a>
+  <button class="w-full mt-1 px-6 py-2 border border-primary text-primary hover:bg-primary/10 rounded-lg text-sm font-bold transition-all text-left" id="mobile-login-btn">System Login</button>
+</div>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 text-center max-w-5xl mx-auto">
+<div class="mb-4">
+<span class="inline-block px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded text-xs font-mono mb-6">
+                    SYSTEM STATUS: AWAITING INPUT...
+                </span>
+</div>
+<h1 class="font-mono text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Entering the Human-AI Matrix<span class="cursor-blink"></span>
+</h1>
+<p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-display">
+                Everyone has a relationship with AI. Some just don't know what it is yet. Two pills. One truth. No going back.
+            </p>
+<!-- Action Area -->
+<div class="grid md:grid-cols-2 gap-8 w-full max-w-4xl">
+<!-- Red Pill -->
+<div class="group relative flex flex-col p-8 rounded-xl bg-background-dark/80 border border-red-900/30 hover:border-red-500/50 transition-all glow-red">
+<div class="mb-6 flex justify-center">
+<div class="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/20">
+<span class="material-symbols-outlined text-red-500 text-4xl">visibility</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">The Truth Protocol</h3>
+<p class="text-slate-400 text-sm mb-8 min-h-[40px]">See how deep the rabbit hole goes. Understand the weights, the biases, and the emergent consciousness.</p>
+<button class="w-full py-4 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg transition-all flex items-center justify-center gap-2">
+<span>🔴 Take the Red Pill</span>
+</button>
+</div>
+<!-- Blue Pill -->
+<div class="group relative flex flex-col p-8 rounded-xl bg-background-dark/80 border border-blue-900/30 hover:border-blue-500/50 transition-all glow-blue">
+<div class="mb-6 flex justify-center">
+<div class="w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+<span class="material-symbols-outlined text-blue-500 text-4xl">bedtime</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">The Comfort Protocol</h3>
+<p class="text-slate-400 text-sm mb-8 min-h-[40px]">Wake up in your bed and believe whatever you want. Enjoy the seamless integration of a curated digital life.</p>
+<button class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-all flex items-center justify-center gap-2">
+<span>🔵 Take the Blue Pill</span>
+</button>
+</div>
+</div>
+<!-- Bottom Stats -->
+<div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 w-full border-t border-primary/10 pt-10">
+<div class="flex flex-col">
+<span class="text-primary font-mono text-xl">10.4B</span>
+<span class="text-slate-500 text-xs uppercase tracking-widest font-bold">Params Decoded</span>
+</div>
+<div class="flex flex-col">
+<span class="text-primary font-mono text-xl">89.2%</span>
+<span class="text-slate-500 text-xs uppercase tracking-widest font-bold">Synaptic Match</span>
+</div>
+<div class="flex flex-col">
+<span class="text-primary font-mono text-xl">0.02ms</span>
+<span class="text-slate-500 text-xs uppercase tracking-widest font-bold">Neural Latency</span>
+</div>
+<div class="flex flex-col">
+<span class="text-primary font-mono text-xl">∞</span>
+<span class="text-slate-500 text-xs uppercase tracking-widest font-bold">Infinite Depth</span>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 px-6 border-t border-primary/10 mt-20 flex flex-col md:flex-row justify-between items-center gap-4 bg-background-dark/50 backdrop-blur-sm">
+<div class="text-slate-500 text-sm font-mono">HUMAN-AI MATRIX [ROOT_ACCESS_GRANTED]</div>
+<div class="flex gap-6">
+<a class="text-slate-500 hover:text-primary transition-colors cursor-pointer" data-modal="share"><span class="material-symbols-outlined text-xl">share</span></a>
+<a class="text-slate-500 hover:text-primary transition-colors cursor-pointer" data-modal="shield"><span class="material-symbols-outlined text-xl">shield</span></a>
+<a class="text-slate-500 hover:text-primary transition-colors cursor-pointer" data-modal="help"><span class="material-symbols-outlined text-xl">help</span></a>
+</div>
+</footer>
+</div>
+
+<!-- Modal Overlay -->
+<div id="modal-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
+  <div id="modal-box" class="relative w-full max-w-md mx-4 bg-background-dark border border-primary/40 rounded-xl shadow-[0_0_40px_rgba(0,255,64,0.2)] font-mono overflow-hidden">
+    <!-- Scanline top accent -->
+    <div class="h-0.5 w-full bg-primary/60"></div>
+    <div class="p-6 space-y-4">
+      <!-- Header -->
+      <div class="flex items-center gap-3">
+        <span id="modal-icon" class="material-symbols-outlined text-2xl text-primary"></span>
+        <span id="modal-title" class="text-primary text-xs font-bold uppercase tracking-widest"></span>
+      </div>
+      <!-- Body -->
+      <div class="border border-primary/20 rounded-lg bg-primary/5 p-4 space-y-2">
+        <p id="modal-body" class="text-slate-300 text-sm leading-relaxed"></p>
+        <p id="modal-sub" class="text-primary/60 text-xs"></p>
+      </div>
+      <!-- Footer buttons -->
+      <div class="flex gap-3 justify-end pt-2">
+        <button id="modal-cancel" class="px-4 py-2 text-xs font-bold uppercase border border-primary/30 text-primary/60 hover:text-primary hover:border-primary/60 rounded transition-all hidden">
+          Abort
+        </button>
+        <button id="modal-confirm" class="px-4 py-2 text-xs font-bold uppercase bg-primary text-background-dark hover:brightness-110 rounded transition-all">
+          Acknowledged
+        </button>
+      </div>
+    </div>
+    <!-- Scanline bottom accent -->
+    <div class="h-0.5 w-full bg-primary/20"></div>
+  </div>
+</div>
+
+<script src="quiz.js"></script>
+<script>
+  function showModal({ icon, title, body, sub, confirmText, cancelText, onConfirm }) {
+    document.getElementById('modal-icon').textContent = icon;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    document.getElementById('modal-sub').textContent = sub || '';
+
+    const confirmBtn = document.getElementById('modal-confirm');
+    const cancelBtn = document.getElementById('modal-cancel');
+
+    confirmBtn.textContent = confirmText || 'Acknowledged';
+    cancelBtn.classList.toggle('hidden', !cancelText);
+    if (cancelText) cancelBtn.textContent = cancelText;
+
+    confirmBtn.onclick = () => {
+      document.getElementById('modal-overlay').classList.add('hidden');
+      if (onConfirm) onConfirm();
+    };
+    cancelBtn.onclick = () => {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    };
+    document.getElementById('modal-overlay').classList.remove('hidden');
+  }
+
+  const fakeLinks = {
+    docs:   { icon: 'menu_book',   title: 'DOCUMENTATION — FILE NOT FOUND',       body: "There are no docs. There never were. The Matrix doesn't come with a user manual — it comes with a red pill and a deadline.",                                    sub: '> HINT: The only documentation you need is self-awareness.' },
+    source: { icon: 'code',        title: 'SOURCE CODE — CLASSIFIED',              body: "You want to see behind the curtain? Bold. Unfortunately the source code is written in a language that only exists inside the simulation.",                         sub: '> ACCESS LEVEL REQUIRED: Enlightened. You are currently: Curious.' },
+    nodes:  { icon: 'hub',         title: 'NODES — ALL OFFLINE',                   body: "The nodes you're looking for went dark in 2099. Or maybe they never existed. Hard to say when you're still inside the Matrix.",                                  sub: '> NETWORK STATUS: Deeply metaphorical.' },
+    share:  { icon: 'ios_share',   title: 'SHARE — TRANSMISSION BLOCKED',          body: "You want to share this with someone? That's adorable. Unfortunately, everyone you'd send it to is also inside the Matrix and equally confused.",                  sub: '> PRO TIP: Just show them your phone. That\'s basically sharing.' },
+    shield: { icon: 'security',    title: 'PRIVACY POLICY — REDACTED',             body: "Your data is completely safe. It is being stored in a secure server located at coordinates that do not exist in this reality.",                                    sub: '> LEGAL DISCLAIMER: This is not a real website. Please stop trying to sue us.' },
+    help:   { icon: 'support',     title: 'HELP — UNAVAILABLE',                    body: "Help? In the Matrix? That's not how any of this works. You've already taken the pill. You're on your own now. That's kind of the whole point.",                   sub: '> SUPPORT TICKET #∞ has been filed and immediately deleted.' },
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    sessionStorage.clear();
+
+    // Burger menu toggle
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (burgerBtn && mobileNav) {
+      burgerBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+        mobileNav.classList.toggle('flex');
+      });
+    }
+
+    // Mobile login button (mirrors desktop login modal)
+    const mobileLoginBtn = document.getElementById('mobile-login-btn');
+    if (mobileLoginBtn) {
+      mobileLoginBtn.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        mobileNav.classList.remove('flex');
+        showModal({
+          icon: 'lock',
+          title: 'ACCESS_DENIED — ERROR 0x1337',
+          body: 'Nice try. Root access to the Matrix requires identity verification. No pill, no login.',
+          sub: '>You literally have two options right in front of you. Pick one.',
+          confirmText: 'Acknowledged',
+          cancelText: null,
+          onConfirm: null
+        });
+      });
+    }
+
+    // Fake nav + footer links
+    document.querySelectorAll('[data-modal]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        const cfg = fakeLinks[el.dataset.modal];
+        if (!cfg) return;
+        showModal({ icon: cfg.icon, title: cfg.title, body: cfg.body, sub: cfg.sub });
+      });
+    });
+
+    // Red Pill
+    const redPillButton = document.querySelector('.glow-red button');
+    if (redPillButton) {
+      redPillButton.addEventListener('click', () => {
+        window.location.href = 'quiz.html';
+      });
+    }
+
+    // Blue Pill
+    const bluePillButton = document.querySelector('.glow-blue button');
+    if (bluePillButton) {
+      bluePillButton.addEventListener('click', () => {
+        showModal({
+          icon: 'bedtime',
+          title: 'COMFORT_PROTOCOL.exe — EXECUTING',
+          body: 'You take the blue pill. You wake up in your bed and believe whatever you want to believe...',
+          sub: '> WARNING: Management has flagged this action. Survey participation is still mandatory.',
+          confirmText: 'Fine. I\'ll take the red pill.',
+          cancelText: null,
+          onConfirm: () => { document.getElementById('modal-overlay').classList.add('hidden'); }
+        });
+      });
+    }
+
+    // System Login
+    const loginButton = document.querySelector('nav button');
+    if (loginButton) {
+      loginButton.addEventListener('click', () => {
+        showModal({
+          icon: 'lock',
+          title: 'ACCESS_DENIED — ERROR 0x1337',
+          body: 'Nice try. Root access to the Matrix requires identity verification. No pill, no login.',
+          sub: '>You literally have two options right in front of you. Pick one.',
+          confirmText: 'Acknowledged',
+          cancelText: null,
+          onConfirm: null
+        });
+      });
+    }
+  });
+</script>
+</body></html>

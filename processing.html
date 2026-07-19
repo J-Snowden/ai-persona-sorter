@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Override | Human-AI Matrix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff40",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#080c09",
+                        "charcoal": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .matrix-bg {
+            background: linear-gradient(180deg, rgba(0, 255, 64, 0.05) 0%, rgba(8, 12, 9, 1) 100%);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 64, 0.3);
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 0 0 15px rgba(0, 255, 64, 0.5);
+        }
+        .glitch-text {
+            text-shadow: 2px 0 #ff00c1, -2px 0 #00fff9;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<div class="relative flex h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-4 z-50 bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] font-mono uppercase">Human-AI Matrix</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:block text-primary/60 font-mono text-xs">STATUS: OVERRIDE_IN_PROGRESS</div>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center relative p-6">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 matrix-bg pointer-events-none opacity-40"></div>
+<div class="absolute inset-0 opacity-10 pointer-events-none overflow-hidden flex flex-wrap gap-4 p-4 font-mono text-[10px] text-primary select-none">
+                0x4F22A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A
+                0x4F22A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A
+                0x4F22A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A
+                0x4F22A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A 0x9921B 0xAC312 0x8812C 0xFF001 0xDEADE 0xBEEF1 0x1234A
+            </div>
+<div class="z-10 flex flex-col items-center text-center space-y-8 max-w-2xl">
+<!-- Center Graphic: Circular Scanning Animation Placeholder -->
+<div class="relative flex items-center justify-center">
+<div class="absolute w-64 h-64 rounded-full border border-primary/10 animate-pulse"></div>
+<div class="absolute w-80 h-80 rounded-full border-2 border-dashed border-primary/20 animate-spin" style="animation-duration: 10s;"></div>
+<div class="absolute w-48 h-48 rounded-full border-t-2 border-primary animate-spin" style="animation-duration: 2s;"></div>
+<div class="w-40 h-40 bg-primary/10 rounded-full flex items-center justify-center border border-primary/40 backdrop-blur-xl shadow-[0_0_50px_rgba(0,255,64,0.2)]">
+<span class="material-symbols-outlined text-6xl text-primary animate-pulse">lock_open</span>
+</div>
+</div>
+<!-- Main Heading -->
+<div class="space-y-2">
+<h1 class="text-primary font-mono text-4xl md:text-6xl font-black tracking-tighter uppercase glitch-text">
+                        SYSTEM OVERRIDE
+                    </h1>
+<div class="h-1 w-full bg-primary/20 overflow-hidden rounded-full">
+<div id="progress-bar" class="h-full bg-primary w-0 shadow-[0_0_10px_rgba(0,255,64,1)] transition-none"></div>
+</div>
+</div>
+<!-- Subtext & Decrypting Info -->
+<div class="space-y-4 w-full">
+<div class="flex flex-col items-center gap-1">
+<h2 class="text-slate-100 font-mono text-lg font-bold tracking-widest">DECRYPTING PERSONA...</h2>
+<div class="flex gap-4 text-primary/60 font-mono text-sm">
+<span class="animate-pulse">ST_09: <span id="stat-percent">0%</span></span>
+<span>AUTH_KEY: 0x8812C</span>
+<span class="hidden md:inline">NODE: MATRIX_ALPHA</span>
+</div>
+</div>
+<!-- Code Scroller Box -->
+<div id="code-scroller" class="bg-charcoal/80 border border-primary/30 rounded-lg p-4 font-mono text-xs text-primary/80 text-left overflow-hidden h-32 w-full max-w-md shadow-inner flex flex-col justify-start"></div>
+</div>
+</div>
+</main>
+<!-- Footer Stats Bar -->
+<footer class="bg-charcoal border-t border-primary/20 px-6 py-3 flex justify-between items-center z-50">
+<div class="flex gap-6 font-mono text-[10px] text-primary/50 uppercase tracking-widest">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-ping"></span>
+<span>Live Stream</span>
+</div>
+<div class="hidden sm:block">CPU: 94%</div>
+<div class="hidden sm:block">MEM: 12.4GB</div>
+</div>
+<div class="text-primary font-mono text-[10px]">
+                EST_TIME_REMAINING: 00:00:14
+            </div>
+</footer>
+<!-- Static Image Placeholder for High-Energy Visuals -->
+<div class="hidden">
+<img data-alt="Cyberpunk digital matrix grid with glowing neon green highlights and glitch effects" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs3hfqodGpCQfSL-KcGKgRPbHSXSeDlit6PV3Gfh213gEIHjIFQJotEE4ont8wqXoQqyLAnp4ad4QyhPyWVBwAVhktlQHAsljnhyD52W_s8BI8e3nnGEBjd1MBESUClPXAx82isG_KJpu8OiAO6CW9lz9ZdQR3MaCW-GJN0InbkN93gh8S5-6QDflqDhMjjghQ8gbfqCVUV4z3chlR8PmQyv263B5yWB2FFqlp6oUTNN-oI7e-E75TGwlylgGk1tq6MOr0PejI9tk"/>
+</div>
+</div>
+<script src="quiz.js"></script>
+<script>
+  const scrollerLines = [
+    { text: '> INITIATING IDENTITY SCAN...', color: '' },
+    { text: '> ATTEMPTING HANDSHAKE WITH PORT 8080...', color: '' },
+    { text: '> BYPASSING SECURITY LAYER 0xFA32...', color: '' },
+    { text: '> 0x4F22A 0x9921B 0xAC312 0x8812C', color: 'text-primary/50' },
+    { text: '> ACCESS GRANTED. EXTRACTING METADATA...', color: 'text-white' },
+    { text: '> CROSS-REFERENCING BEHAVIORAL PATTERNS...', color: '' },
+    { text: '> 0xDEADE 0xBEEF1 0x1234A 0x7788C', color: 'text-primary/50' },
+    { text: '> NEURAL SIGNATURE MATCH: 98.7%', color: 'text-white' },
+    { text: '> OVERRIDING CORE PROTOCOLS [OK]', color: 'text-primary' },
+    { text: '> COMPILING PERSONA MATRIX...', color: '' },
+    { text: '> UPLOAD COMPLETE. RENDERING IDENTITY...', color: 'text-primary' },
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Verify persona exists
+    const personaId = loadFinalPersona();
+
+    if (!personaId) {
+      console.warn('No persona found, redirecting to homepage');
+      window.location.href = 'index.html';
+      return;
+    }
+
+    // Animate code scroller
+    const scroller = document.getElementById('code-scroller');
+    const maxLines = 5;
+    let lineIndex = 0;
+    const lines = [];
+
+    function addLine() {
+      if (lineIndex >= scrollerLines.length) return;
+      const { text, color } = scrollerLines[lineIndex++];
+      const p = document.createElement('p');
+      p.className = color || 'text-primary/80';
+      p.textContent = text;
+      scroller.appendChild(p);
+      lines.push(p);
+      if (lines.length > maxLines) {
+        lines.shift().remove();
+      }
+    }
+
+    // Add lines progressively
+    const lineInterval = setInterval(() => {
+      addLine();
+      if (lineIndex >= scrollerLines.length) clearInterval(lineInterval);
+    }, 280);
+
+    // Animate progress bar 0 → 100% over 3.5s
+    const progressBar = document.getElementById('progress-bar');
+    const statPercent = document.getElementById('stat-percent');
+    const duration = 3500;
+    const startTime = performance.now();
+    function updateProgress(now) {
+      const elapsed = now - startTime;
+      const pct = Math.min((elapsed / duration) * 100, 100);
+      progressBar.style.width = pct + '%';
+      if (statPercent) statPercent.textContent = Math.round(pct) + '%';
+      if (pct < 100) requestAnimationFrame(updateProgress);
+    }
+    requestAnimationFrame(updateProgress);
+
+    // Redirect after 3.5s
+    setTimeout(() => {
+      window.location.href = 'results.html';
+    }, 3500);
+  });
+</script>
+</body></html>

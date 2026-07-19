@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff40",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#0f2314",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .matrix-bg {
+            background-image: linear-gradient(rgba(15, 35, 20, 0.97), rgba(15, 35, 20, 0.97)), 
+                            repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 255, 64, 0.03) 1px, rgba(0, 255, 64, 0.03) 2px),
+                            repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0, 255, 64, 0.03) 1px, rgba(0, 255, 64, 0.03) 2px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+        }
+        .glow-marker {
+            box-shadow: 0 0 15px #00ff40;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen matrix-bg">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="w-full px-6 lg:px-20 py-6 flex items-center justify-between border-b border-primary/10 backdrop-blur-md">
+<a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+<span class="font-mono text-xl font-bold tracking-tighter text-primary">HAIM_OS v1.0</span>
+</a>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" data-modal="docs">Documentation</a>
+<a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" data-modal="source">Source</a>
+<a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer" href="persona-matrix.html">Matrix</a>
+<button class="px-6 py-2 border border-primary text-primary hover:bg-primary/10 rounded-lg text-sm font-bold transition-all">System Login</button>
+</nav>
+<button id="burger-btn" class="md:hidden p-1 rounded hover:bg-primary/10 transition-colors" aria-label="Open menu">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+</header>
+<!-- Mobile nav drawer -->
+<div id="mobile-nav" class="hidden md:hidden flex-col bg-background-dark/95 border-b border-primary/20 px-6 py-4 gap-4 backdrop-blur-md">
+  <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer py-2" data-modal="docs">Documentation</a>
+  <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer py-2" data-modal="source">Source</a>
+  <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer py-2" href="persona-matrix.html">Matrix</a>
+  <button class="w-full mt-1 px-6 py-2 border border-primary text-primary hover:bg-primary/10 rounded-lg text-sm font-bold transition-all text-left" id="mobile-login-btn">System Login</button>
+</div>
+<main class="flex-1 flex flex-col items-center py-10 px-4 lg:px-40">
+<div class="w-full max-w-[800px] space-y-8">
+<div class="text-center space-y-2">
+<h1 class="text-4xl font-bold tracking-tight text-slate-100">Your Matrix Identity</h1>
+<p class="text-primary/60 font-medium tracking-widest text-sm uppercase">Verification Complete</p>
+</div>
+<div class="overflow-hidden rounded-xl border border-primary/30 bg-background-dark/80 backdrop-blur-md shadow-[0_0_50px_rgba(0,255,64,0.15)] p-8 flex flex-col gap-6">
+  <!-- Row 1: Badge left (desktop) / Badge above (mobile) + title + stats -->
+  <div class="flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+    <!-- Badge -->
+    <div class="relative w-36 h-36 rounded-full border-2 border-primary bg-background-dark overflow-hidden shrink-0 flex items-center justify-center mx-auto md:mx-0">
+      <div class="absolute inset-0 bg-primary/10"></div>
+      <div class="absolute top-0 left-0 w-full h-1 bg-primary/40 animate-pulse"></div>
+    </div>
+    <!-- Title + stats -->
+    <div class="flex-1 flex flex-col gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-[10px] font-bold tracking-widest uppercase mb-3 border border-primary/30">Certified Identity</span>
+        <h2 class="text-3xl font-black text-slate-100 leading-tight">THE STRATEGIC COLLABORATOR</h2>
+        <p class="text-primary/70 mt-1 font-mono text-sm tracking-tighter">ID: 8829-X-DELTA</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="p-4 rounded-lg bg-primary/5 border border-primary/10">
+          <p class="text-primary/60 text-xs font-bold uppercase mb-1">Prompt Intensity</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-slate-100">88%</span>
+            <div class="w-full h-1.5 bg-primary/20 rounded-full overflow-hidden">
+              <div class="h-full bg-primary w-[88%]"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 rounded-lg bg-primary/5 border border-primary/10">
+          <p class="text-primary/60 text-xs font-bold uppercase mb-1">Trust Index</p>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-bold text-slate-100">HIGH</span>
+            <span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Row 2: Description full width -->
+  <div id="persona-description" class="w-full pt-4 border-t border-primary/10 space-y-4">
+  </div>
+  <!-- See full matrix -->
+  <div class="w-full pt-4 border-t border-primary/10 flex justify-center">
+    <a href="persona-matrix.html?from=results" class="flex items-center gap-2 px-6 py-3 border border-primary/40 text-primary hover:bg-primary/10 rounded-lg text-sm font-bold transition-all font-mono">
+      <span class="material-symbols-outlined text-lg">grid_view</span>
+      See Where You Sit in the Full Matrix
+    </a>
+  </div>
+</div>
+<div id="matrix-section" class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="h-px flex-1 bg-primary/20"></span>
+<h3 class="text-slate-100 text-lg font-bold tracking-tight">Prompt Intensity &amp; Trust Analysis</h3>
+<span class="h-px flex-1 bg-primary/20"></span>
+</div>
+<!-- Matrix outer wrapper: vertical axis label left, horizontal axis label bottom -->
+<div class="flex gap-2">
+  <!-- Vertical axis label -->
+  <div class="flex flex-col items-center justify-center gap-2 shrink-0 w-20">
+    <span class="text-xs uppercase font-bold text-primary tracking-wide text-center" style="writing-mode: vertical-rl; transform: rotate(180deg);">Critical Review</span>
+    <span class="material-symbols-outlined text-primary text-xl">arrow_upward</span>
+    <span class="text-xs uppercase font-bold text-primary/60 tracking-wide text-center" style="writing-mode: vertical-rl; transform: rotate(180deg);">Blind Trust</span>
+  </div>
+  <!-- Matrix + horizontal axis stacked -->
+  <div class="flex flex-col gap-1 flex-1 min-w-0">
+    <!-- The matrix grid -->
+    <div class="relative w-full aspect-[4/3] lg:aspect-[16/7] bg-background-dark/50 border border-primary/20 rounded-xl overflow-hidden">
+      <!-- Quadrant grid -->
+      <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 divide-x divide-y divide-primary/20">
+        <div class="flex items-start p-3">
+          <span class="text-[10px] uppercase font-bold text-primary/70 leading-tight">Critical Review<br/>Simple Prompts</span>
+        </div>
+        <div class="flex items-start justify-end p-3">
+          <span class="text-[10px] uppercase font-bold text-primary/70 leading-tight text-right">Critical Review<br/>Tailored Prompts</span>
+        </div>
+        <div class="flex items-end p-3">
+          <span class="text-[10px] uppercase font-bold text-primary/70 leading-tight">Blind Trust<br/>Simple Prompts</span>
+        </div>
+        <div class="flex items-end justify-end p-3">
+          <span class="text-[10px] uppercase font-bold text-primary/70 leading-tight text-right">Blind Trust<br/>Tailored Prompts</span>
+        </div>
+      </div>
+      <!-- Background icon -->
+      <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+        <span class="material-symbols-outlined text-9xl text-primary">analytics</span>
+      </div>
+      <!-- Persona marker -->
+      <div id="persona-marker" class="absolute top-[25%] left-[75%] -translate-x-1/2 -translate-y-1/2">
+        <div class="relative">
+          <div class="absolute inset-0 bg-primary/40 blur-xl scale-150 animate-pulse"></div>
+          <div class="relative z-10 w-6 h-6 bg-primary rounded-full glow-marker border-2 border-white/50 flex items-center justify-center">
+            <div class="w-2 h-2 bg-background-dark rounded-full"></div>
+          </div>
+          <div class="absolute top-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-primary text-background-dark px-2 py-1 rounded text-[10px] font-bold">
+            YOUR COORDINATE
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Horizontal axis label -->
+    <div class="flex items-center justify-center gap-2 pt-1">
+      <span class="text-xs uppercase font-bold text-primary/60 tracking-wide">Simple Prompts</span>
+      <span class="material-symbols-outlined text-primary text-xl">arrow_forward</span>
+      <span class="text-xs uppercase font-bold text-primary tracking-wide">Tailored Prompts</span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full py-8 px-6 border-t border-primary/10 mt-5 flex flex-col md:flex-row justify-between items-center gap-4 bg-background-dark/50 backdrop-blur-sm">
+<div class="text-slate-500 text-sm font-mono">HUMAN-AI MATRIX [ROOT_ACCESS_GRANTED]</div>
+<div class="flex gap-6">
+<a class="text-slate-500 hover:text-primary transition-colors cursor-pointer" data-modal="share"><span class="material-symbols-outlined text-xl">share</span></a>
+<a class="text-slate-500 hover:text-primary transition-colors cursor-pointer" data-modal="shield"><span class="material-symbols-outlined text-xl">shield</span></a>
+<a class="text-slate-500 hover:text-primary transition-colors cursor-pointer" data-modal="help"><span class="material-symbols-outlined text-xl">help</span></a>
+</div>
+</footer>
+</div>
+</div>
+
+<!-- Modal Overlay -->
+<div id="modal-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
+  <div class="relative w-full max-w-md mx-4 bg-background-dark border border-primary/40 rounded-xl shadow-[0_0_40px_rgba(0,255,64,0.2)] font-mono overflow-hidden">
+    <div class="h-0.5 w-full bg-primary/60"></div>
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <span id="modal-icon" class="material-symbols-outlined text-2xl text-primary"></span>
+        <span id="modal-title" class="text-primary text-xs font-bold uppercase tracking-widest"></span>
+      </div>
+      <div class="border border-primary/20 rounded-lg bg-primary/5 p-4 space-y-2">
+        <p id="modal-body" class="text-slate-300 text-sm leading-relaxed"></p>
+        <p id="modal-sub" class="text-primary/60 text-xs"></p>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button id="modal-confirm" class="px-4 py-2 text-xs font-bold uppercase bg-primary text-background-dark hover:brightness-110 rounded transition-all">Acknowledged</button>
+      </div>
+    </div>
+    <div class="h-0.5 w-full bg-primary/20"></div>
+  </div>
+</div>
+
+<script src="quiz.js"></script>
+<script>
+  /**
+   * Inject persona data into the DOM
+   */
+  function injectPersonaData(persona) {
+    // Update title
+    const titleElement = document.querySelector('.text-3xl.font-black');
+    if (titleElement) {
+      titleElement.textContent = persona.title.toUpperCase();
+    }
+
+    // Add system status below the title (keep "Certified Identity" badge as-is)
+    const badgeContainer = titleElement.parentElement;
+    if (badgeContainer) {
+      let statusElement = badgeContainer.querySelector('.system-status-display');
+      if (!statusElement) {
+        statusElement = document.createElement('p');
+        statusElement.className = 'system-status-display text-primary/70 mt-2 font-mono text-sm tracking-tighter';
+        badgeContainer.appendChild(statusElement);
+      }
+      statusElement.textContent = `SYSTEM STATUS: ${persona.systemStatus}`;
+    }
+
+    // Inject identity and protocol text
+    const descriptionSection = document.getElementById('persona-description');
+    if (descriptionSection) {
+      descriptionSection.innerHTML = `
+        <div class="space-y-1">
+          <h3 class="text-primary/80 text-xs font-bold uppercase tracking-wider">Identity Analysis</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">${persona.identity}</p>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-primary/80 text-xs font-bold uppercase tracking-wider">Matrix Protocol</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">${persona.matrixProtocol}</p>
+        </div>
+      `;
+    }
+
+    // Handle category-specific UI
+    if (persona.category === 'Off-Grid') {
+      showOffGridUI(persona);
+    } else {
+      showActiveUserUI(persona);
+    }
+  }
+
+  /**
+   * Show Off-Grid persona UI
+   */
+  function showOffGridUI(persona) {
+    // Hide stats grid (not relevant for off-grid)
+    const statsGrid = document.querySelector('.grid.grid-cols-2.gap-4');
+    if (statsGrid) statsGrid.style.display = 'none';
+
+    // Show icon badge in circle
+    const avatarContainer = document.querySelector('.w-36.h-36.rounded-full');
+    if (avatarContainer) {
+      avatarContainer.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-primary/10">
+          <span class="material-symbols-outlined text-5xl text-primary animate-pulse">${persona.icon}</span>
+          <p class="text-primary/80 text-[11px] font-mono text-center mt-3 px-3 leading-tight">${persona.iconText}</p>
+        </div>
+      `;
+    }
+
+    // Show matrix but hide the dot and overlay an error message
+    const marker = document.getElementById('persona-marker');
+    if (marker) marker.style.display = 'none';
+
+    const matrixGrid = document.querySelector('.relative.w-full.aspect-\\[4\\/3\\]');
+    if (matrixGrid) {
+      const errorOverlay = document.createElement('div');
+      errorOverlay.className = 'absolute inset-0 flex flex-col items-center justify-center z-20 bg-background-dark/60 backdrop-blur-sm';
+      errorOverlay.innerHTML = `
+        <span class="material-symbols-outlined text-4xl text-primary/60 mb-2">error</span>
+        <p class="text-primary font-mono text-xs font-bold uppercase tracking-widest">ERROR: SUBJECT UNPLACEABLE</p>
+        <p class="text-primary/60 font-mono text-[10px] mt-1">Coordinates outside matrix parameters</p>
+      `;
+      matrixGrid.appendChild(errorOverlay);
+    }
+  }
+
+  /**
+   * Show Active User persona UI with 2x2 grid
+   */
+  function showActiveUserUI(persona) {
+    // Replace avatar image with icon badge
+    const avatarContainer = document.querySelector('.w-36.h-36.rounded-full');
+    if (avatarContainer) {
+      avatarContainer.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-primary/10 backdrop-blur-xl">
+          <span class="material-symbols-outlined text-5xl text-primary animate-pulse">${persona.icon}</span>
+          <p class="text-primary/80 text-[11px] font-mono text-center mt-3 px-3 leading-tight">${persona.iconText}</p>
+        </div>
+      `;
+    }
+
+    // Derive display values from quiz state if available, otherwise fall back to persona coordinates
+    const state = loadQuizState();
+
+    let promptIntensityPercent, intensityLabel, verificationRigor, markerX, markerY;
+
+    if (state && state.answers) {
+      const promptIntensityScore = calculatePromptIntensity(state.answers);
+      const trustScore = calculateTrustScore(state.answers);
+      const clampedPrompt = Math.max(0, Math.min(4, promptIntensityScore));
+      const clampedTrust = Math.max(0, Math.min(3, trustScore));
+      markerX = 10 + (clampedPrompt / 4) * 80;
+      markerY = 90 - (clampedTrust / 3) * 80;
+      promptIntensityPercent = Math.round(20 + (promptIntensityScore / 4) * 80);
+      intensityLabel = promptIntensityScore <= 1 ? 'BASIC' : promptIntensityScore <= 2 ? 'MODERATE' : promptIntensityScore <= 3 ? 'ADVANCED' : 'EXPERT';
+      verificationRigor = trustScore >= 3 ? 'RIGOROUS' : trustScore === 2 ? 'SELECTIVE' : 'MINIMAL';
+    } else {
+      // No quiz state — derive from persona's coordinates field
+      const coords = (persona.coordinates || '').toLowerCase();
+      const isHighPrompt = coords.includes('high prompt');
+      const isModPrompt = coords.includes('moderate prompt');
+      promptIntensityPercent = isHighPrompt ? 90 : isModPrompt ? 55 : 25;
+      intensityLabel = isHighPrompt ? 'EXPERT' : isModPrompt ? 'MODERATE' : 'BASIC';
+      const isLowTrust = coords.includes('low trust') || coords.includes('critical');
+      const isSelTrust = coords.includes('selective');
+      verificationRigor = isLowTrust ? 'RIGOROUS' : isSelTrust ? 'SELECTIVE' : 'MINIMAL';
+      // Marker position: X from prompt, Y from trust (low trust = top, high trust = bottom)
+      markerX = isHighPrompt ? 82 : isModPrompt ? 50 : 18;
+      markerY = isLowTrust ? 18 : isSelTrust ? 50 : 82;
+    }
+
+    if (true) { // always run the display block
+
+      // Position marker
+      const marker = document.getElementById('persona-marker');
+      if (marker) {
+        marker.style.left = `${markerX}%`;
+        marker.style.top = `${markerY}%`;
+        const label = marker.querySelector('.absolute.top-8');
+        if (label) {
+          if (markerY > 50) {
+            label.classList.remove('top-8');
+            label.classList.add('bottom-8');
+          } else {
+            label.classList.remove('bottom-8');
+            label.classList.add('top-8');
+          }
+        }
+      }
+
+      // Update stats grid
+      const statsGrid = document.querySelector('.grid.grid-cols-2.gap-4');
+      if (statsGrid) {
+        statsGrid.innerHTML = `
+          <div class="p-4 rounded-lg bg-primary/5 border border-primary/10">
+            <p class="text-primary/60 text-xs font-bold uppercase mb-1">Prompt Intensity</p>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="text-2xl font-bold text-slate-100">${promptIntensityPercent}%</span>
+              <span class="text-primary/60 text-xs font-bold uppercase">${intensityLabel}</span>
+            </div>
+            <div class="w-full h-1.5 bg-primary/20 rounded-full overflow-hidden">
+              <div class="h-full bg-primary" style="width: ${promptIntensityPercent}%"></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-lg bg-primary/5 border border-primary/10">
+            <p class="text-primary/60 text-xs font-bold uppercase mb-1">Verification Rigor</p>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-bold text-slate-100">${verificationRigor}</span>
+              <span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+  }
+
+  // Burger menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (burgerBtn && mobileNav) {
+      burgerBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+        mobileNav.classList.toggle('flex');
+      });
+    }
+  });
+
+  // Page initialization
+  document.addEventListener('DOMContentLoaded', () => {
+    // If we arrived by clicking a persona on the matrix, restore the user's real persona
+    // so that navigating back to the matrix still highlights their actual result
+    const realPersona = sessionStorage.getItem('realPersona');
+    if (realPersona) {
+      sessionStorage.setItem('finalPersona', realPersona);
+      sessionStorage.removeItem('realPersona');
+    }
+
+    const personaId = loadFinalPersona();
+
+    if (!personaId) {
+      // No persona data - redirect to homepage
+      console.warn('No persona found, redirecting to homepage');
+      window.location.href = 'index.html';
+      return;
+    }
+
+    const persona = PERSONAS.find(p => p.id === personaId);
+    if (!persona) {
+      console.error('Persona not found:', personaId);
+      window.location.href = 'index.html';
+      return;
+    }
+
+    // Inject persona data (this calls showActiveUserUI which needs quiz state)
+    injectPersonaData(persona);
+
+    // Keep both quizState and finalPersona so persona-matrix.html and back-navigation work correctly.
+    // sessionStorage is cleared on the homepage when a new session starts.
+
+    // Fake nav + footer links
+    const fakeLinks = {
+      docs:   { icon: 'menu_book', title: 'DOCUMENTATION — FILE NOT FOUND',  body: "There are no docs. There never were. The Matrix doesn't come with a user manual — it comes with a red pill and a deadline.",                                   sub: '> HINT: The only documentation you need is self-awareness.' },
+      source: { icon: 'code',      title: 'SOURCE CODE — CLASSIFIED',         body: "You want to see behind the curtain? Bold. Unfortunately the source code is written in a language that only exists inside the simulation.",                        sub: '> ACCESS LEVEL REQUIRED: Enlightened. You are currently: Curious.' },
+      nodes:  { icon: 'hub',       title: 'NODES — ALL OFFLINE',              body: "The nodes you're looking for went dark in 2099. Or maybe they never existed. Hard to say when you're still inside the Matrix.",                                 sub: '> NETWORK STATUS: Deeply metaphorical.' },
+      share:  { icon: 'ios_share', title: 'SHARE — TRANSMISSION BLOCKED',     body: "You want to share this with someone? That's adorable. Unfortunately, everyone you'd send it to is also inside the Matrix and equally confused.",                 sub: '> PRO TIP: Just show them your phone. That\'s basically sharing.' },
+      shield: { icon: 'security',  title: 'PRIVACY POLICY — REDACTED',        body: "Your data is completely safe. It is being stored in a secure server located at coordinates that do not exist in this reality.",                                   sub: '> LEGAL DISCLAIMER: This is not a real website. Please stop trying to sue us.' },
+      help:   { icon: 'support',   title: 'HELP — UNAVAILABLE',               body: "Help? In the Matrix? That's not how any of this works. You've already been identified. You're on your own now. That's kind of the whole point.",                 sub: '> SUPPORT TICKET #∞ has been filed and immediately deleted.' },
+    };
+    document.querySelectorAll('[data-modal]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        const cfg = fakeLinks[el.dataset.modal];
+        if (!cfg) return;
+        document.getElementById('modal-icon').textContent = cfg.icon;
+        document.getElementById('modal-title').textContent = cfg.title;
+        document.getElementById('modal-body').textContent = cfg.body;
+        document.getElementById('modal-sub').textContent = cfg.sub;
+        document.getElementById('modal-confirm').textContent = 'Acknowledged';
+        document.getElementById('modal-confirm').onclick = () => document.getElementById('modal-overlay').classList.add('hidden');
+        document.getElementById('modal-overlay').classList.remove('hidden');
+      });
+    });
+
+    // Mobile login button
+    const mobileLoginBtn = document.getElementById('mobile-login-btn');
+    if (mobileLoginBtn) {
+      mobileLoginBtn.addEventListener('click', () => {
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileNav) { mobileNav.classList.add('hidden'); mobileNav.classList.remove('flex'); }
+        document.getElementById('modal-icon').textContent = 'dangerous';
+        document.getElementById('modal-title').textContent = 'CRITICAL FAILURE — ERROR 0xDEADBEEF';
+        document.getElementById('modal-body').textContent = "Congratulations. You've already been identified. The Matrix knows exactly who you are. Logging in would just be redundant at this point.";
+        document.getElementById('modal-sub').textContent = '> Your persona has been catalogued. Resistance is, statistically speaking, quite futile.';
+        document.getElementById('modal-confirm').textContent = 'Fair enough.';
+        document.getElementById('modal-confirm').onclick = () => document.getElementById('modal-overlay').classList.add('hidden');
+        document.getElementById('modal-overlay').classList.remove('hidden');
+      });
+    }
+
+    // System Login button
+    const loginBtn = document.querySelector('nav button');
+    if (loginBtn) {
+      loginBtn.addEventListener('click', () => {
+        document.getElementById('modal-icon').textContent = 'dangerous';
+        document.getElementById('modal-title').textContent = 'CRITICAL FAILURE — ERROR 0xDEADBEEF';
+        document.getElementById('modal-body').textContent = "Congratulations. You've already been identified. The Matrix knows exactly who you are. Logging in would just be redundant at this point.";
+        document.getElementById('modal-sub').textContent = '> Your persona has been catalogued. Resistance is, statistically speaking, quite futile.';
+        document.getElementById('modal-confirm').textContent = 'Fair enough.';
+        document.getElementById('modal-confirm').onclick = () => document.getElementById('modal-overlay').classList.add('hidden');
+        document.getElementById('modal-overlay').classList.remove('hidden');
+      });
+    }
+  });
+</script>
+</body></html>
